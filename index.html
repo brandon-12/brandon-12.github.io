@@ -48,7 +48,7 @@ button:focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:3p
 .osd .bad dd{color:var(--red)}.osd .bad .ok,.osd .bad .w{stroke:var(--red)}.osd .bad .lv{fill:var(--red)}
 .menu .side{display:none}
 #fs-tip{margin:12px 0 0!important}.fs-out,.full .fs-in{display:none}.full .fs-out{display:inline}#b-fs{display:inline-flex;align-items:center;gap:10px}#b-fs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#fs-tip svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#stick{align-self:flex-start;width:126px;aspect-ratio:1;border-radius:50%;background:var(--pad);border:2px solid var(--line);position:relative;touch-action:none}
+#stick{align-self:flex-start;width:126px;aspect-ratio:1;border-radius:50%;background:var(--pad);border:2px solid var(--line);position:relative;touch-action:none;opacity:.62;transition:opacity .2s}#stick.held{opacity:1}
 #stick::before{content:"";position:absolute;inset:27%;border-radius:50%;border:1px solid var(--line)}
 #knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fffffff2,#c9c9c6d9 70%);box-shadow:0 3px 10px #0008}
 .acts{display:flex;justify-content:flex-end;align-items:flex-end;gap:10px}
@@ -62,6 +62,8 @@ kbd{font:inherit;font-size:13px;color:#d8d8d5;display:none}
  .side{padding:56px 14px 30px}.osd{font-size:20px}#o-c,#o-a,#o-rssi{display:none}
  #stick{width:min(34vw,132px)}.acts button{width:72px;height:72px}#boost{width:96px;height:96px}
 }
+/* Планшет в альбомі: кнопки ближче до пальця, по діагоналі від кута */
+@media (min-aspect-ratio:1/1) and (min-height:600px) and (any-pointer:coarse){.acts{margin:0 44px 56px 0}}
 @media (max-height:420px) and (min-aspect-ratio:1/1){.side{padding:9px 14px 10px}.osd{font-size:18px;gap:0;line-height:1.24}#stick{width:108px}#boost{width:88px;height:88px}.acts button:not(#boost){width:66px;height:66px;font-size:13px}.acts{gap:8px}}
 </style>
 <div id="app">
@@ -144,6 +146,7 @@ input[type=checkbox]{appearance:none;width:44px;height:26px;border-radius:13px;b
 input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
 input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked::after{left:21px}
 .keys{display:none}
+#hint{max-width:52ch;margin:0 0 16px;padding:12px 16px 14px;border-radius:16px;background:#ffffff1c}#hint h2{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700}#hint p{margin:0 0 4px}#hint ul{margin:4px 0 6px;padding:0 0 0 1.1em}#hint li::marker{color:var(--red)}#hint b{font-variant-numeric:tabular-nums}#hint button{min-height:46px;margin-top:10px;padding:0 20px;border-radius:23px;background:var(--red);color:#fff;font-weight:700;font-size:16px}
 #shop-list{list-style:none;margin:0 0 10px;padding:0}#shop-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:9px 0;border-top:1px solid #ffffff2e}
 #shop-list li>div:first-child{flex:1 1 210px}#shop-list b,#shop-list span{display:block}#shop-list span{font-size:14px;line-height:1.3;color:#d0d0cd}
 .step{display:flex;align-items:center;gap:8px}.step button{min-width:44px;height:44px;padding:0 12px;border-radius:22px;background:#2a2a2a;font-weight:700}.step button:last-child{min-width:76px;background:#fff;color:#000}.step button:disabled{background:#1c1c1c;color:#8a8a88;cursor:default}
@@ -158,14 +161,16 @@ summary:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:
 input[type=text]{width:9.5em;height:44px;padding:0 12px;border:1px solid #777;border-radius:8px;background:#111;color:#fff;font:600 16px Geologica,sans-serif;text-transform:uppercase;-webkit-user-select:text;user-select:text}
 @media (hover:hover) and (pointer:fine){.keys{display:block}.touch{display:none}}
 @media (min-aspect-ratio:1/1){#sheet{background:linear-gradient(to right,#000d 8%,#0009 42%,#0000 72%)}#sheet>div{max-width:min(620px,54vw)}}
+@media (min-aspect-ratio:1/1) and (max-height:600px){#sheet:has(#hint:not([hidden]))>div{position:relative;max-width:43vw}#hint{position:absolute;left:calc(100% + 18px);top:0;width:min(36vw,400px);margin:0;background:#1c1c1cd9;font-size:15px}#hint p{font-size:15px;margin-bottom:4px}}
 @media (max-height:480px){#sheet h1{font-size:34px}#sheet p{margin-bottom:8px;font-size:15px}}
 </style>
 <div id="sheet"><div>
  <h1 id="s-title">Тиха ніч</h1>
  <p id="s-text">Ударні дрони йдуть на місто. Зроби так, щоб ніч лишилася тихою. Наздожени кожен перехоплювачем і збий тараном, поки він не дістався житлових районів.</p>
- <div id="s-how"><p class="touch">Веди джойстиком або пальцем по екрану. Форсаж швидко зближує, але їсть батарею. Цілься у двигун або корпус: з пошкодженим крилом дрон летить далі. Кнопка з оком змінює палітру тепловізора.</p>
+ <div id="s-how"><p class="touch">Торкнися лівої половини екрана: джойстик з’явиться під пальцем. Форсаж швидко зближує, але їсть батарею. Цілься у двигун або корпус: з пошкодженим крилом дрон летить далі. Кнопка з оком змінює палітру тепловізора.</p>
  <p class="keys">WASD або стрілки: політ. Shift: форсаж. Пробіл: гальмо. C: палітра тепловізора. R: новий дрон. F: на весь екран. Цілься у гарячий двигун.</p></div>
  <ul id="stats" hidden></ul>
+ <div id="hint" hidden></div>
  <div class="row"><button id="go" disabled>Завантаження…</button><button id="quit" class="alt" hidden>Завершити</button><button id="b-fs" class="alt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>На весь екран</span></button></div>
  <p id="fs-tip" role="status" hidden></p>
  <details id="shop"><summary>Майстерня, деталей: <span id="cash">0</span></summary>
@@ -324,7 +329,7 @@ const sky=mesh(new THREE.SphereGeometry(8000,24,16),new THREE.ShaderMaterial({si
  float m=max(dot(d,uMoonD),0.);h+=.2*smoothstep(.99955,.99972,m)+.03*pow(m,60.);{float e=max(dot(normalize(d.xz+1e-4),vec2(.8,-.6)),0.);h+=uDawn*uDawn*(.05*exp(-y*3.)+.24*pow(e,3.)*exp(-y*8.));}gl_FragColor=vec4(vec3(h),1.);}`}));
 sky.renderOrder=-1;scene.add(sky);
 /* Хмари одним проходом: глибина пікселя там, де шар стає непрозорим, тож ціль занурюється і виринає */
-const sea=mesh(sky.geometry,new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,uniforms:U,
+const sea=mesh(sky.geometry,new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor,uniforms:U,
  vertexShader:`varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+position*.9,1.);}`,
  fragmentShader:`varying vec3 v;uniform mat4 projectionMatrix;${NOISE}${LIGHT}
  ${CLOUD}
@@ -611,7 +616,9 @@ const finM=new THREE.ShaderMaterial({vertexShader:PV,depthTest:false,uniforms:{a
  /* тремтіння повітря за двигунами й ударна хвиля */
  for(int i=0;i<3;i++)if(sh[i].w>.001){vec2 o=(v-sh[i].xy)*as;float k=exp(-dot(o,o)/(sh[i].z*sh[i].z))*sh[i].w;if(k>.01)u+=(vec2(noise(vec2(v.x*70.,v.y*70.-T*9.)),noise(vec2(v.y*70.+9.,v.x*70.+T*7.)))-.5)*k*.0045;}
  if(ring.y>.001){vec2 o=(v-fx.xy)*as;float l=length(o)+1e-4,k=(l-ring.x)/(.018+ring.x*.1);u-=o/l/as*exp(-k*k)*ring.y;}
- vec3 ca=texture2D(a,u).rgb,cb=texture2D(b,u).rgb;vec2 e1=vec2(1.6)/res;float ed=ca.r-.25*(min(texture2D(a,u+vec2(e1.x,0.)).r,2.)+min(texture2D(a,u-vec2(e1.x,0.)).r,2.)+min(texture2D(a,u+vec2(0.,e1.y)).r,2.)+min(texture2D(a,u-vec2(0.,e1.y)).r,2.));ed=sign(ed)*max(abs(ed)-.014,0.);
+ vec4 a0=texture2D(a,u);vec3 ca=a0.rgb,cb=texture2D(b,u).rgb;vec2 e1=vec2(1.6)/res;vec4 n1=texture2D(a,u+vec2(e1.x,0.)),n2=texture2D(a,u-vec2(e1.x,0.)),n3=texture2D(a,u+vec2(0.,e1.y)),n4=texture2D(a,u-vec2(0.,e1.y));
+ float av=.25*(min(n1.r,2.)+min(n2.r,2.)+min(n3.r,2.)+min(n4.r,2.)),cl=clamp(1.-(a0.a+n1.a+n2.a+n3.a+n4.a)*.2,0.,1.),ed=ca.r-av;ed=sign(ed)*max(abs(ed)-.014,0.)*(1.-smoothstep(.02,.4,cl));
+ ca.r=mix(ca.r,(ca.r+av*4.)*.2,smoothstep(.02,.3,cl)*step(ca.r,1.));
  if(dot(smr,smr)>4e-6){vec2 sj=smr*hash(floor(v*res)+fract(T)*17.)*.25;ca=(texture2D(a,u+sj).rgb+texture2D(a,u+smr*.25+sj).rgb+texture2D(a,u+smr*.5+sj).rgb+texture2D(a,u+smr*.75+sj).rgb)*.25;}
  float c=min(ca.r,2.),bl=min(cb.r,2.);
  float wd=min(texture2D(g,u).r,2.);float h=c*.8+bl*.2;h+=clamp(h-bl,-.19,.22)*.8+clamp(ed,-.12,.12)*.75+clamp(bl-wd,-.12,.12)*.3;h-=max(wd-.52,0.)*.16*(1.-smoothstep(.6,1.1,c));
@@ -726,11 +733,16 @@ function setGfx(n,save){gfx=n;$('gfx-'+n).checked=true;U.uSteps.value=[0,18,34][
 for(const n of[0,1,2])$('gfx-'+n).onchange=()=>setGfx(n,true);setGfx(gfx);
 const names=store.get('names',{craft:'Сова 7',pilot:'Пілот 01'});
 for(const [i,k] of['craft','pilot'].entries()){const e=$('n-'+k),show=()=>{$('o-name').children[i].textContent=names[k]};e.value=names[k];show();e.oninput=()=>{names[k]=e.value.trim();show();store.set('names',names)}}
-function bindStick(el,rad,fixed){let ox,oy;el.addEventListener('pointerdown',e=>{if(stick.id!==null||S.mode==='menu')return;e.preventDefault();stick.id=e.pointerId;try{el.setPointerCapture(e.pointerId)}catch{}const r=el.getBoundingClientRect();ox=fixed?r.left+r.width/2:e.clientX;oy=fixed?r.top+r.height/2:e.clientY;move(e)});
- const move=e=>{if(e.pointerId!==stick.id||ox===undefined)return;const R=rad(),x=(e.clientX-ox)/R,y=(e.clientY-oy)/R,l=Math.max(1,Math.hypot(x,y));stick.x=x/l;stick.y=y/l};el.addEventListener('pointermove',move);
- const end=e=>{if(e.pointerId===stick.id&&ox!==undefined){stick.id=null;stick.x=stick.y=0;ox=undefined}};for(const t of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(t,end)}
+/* Джойстик з'являється там, де торкнувся лівий палець, а після відпускання вертається на місце. Мишею можна вести будь-де */
+{const el=$('stick'),hudE=$('hud');let ox,oy,R=48;const put=(x,y,on)=>{el.style.transform=on?`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`:'';el.classList.toggle('held',!!on)};
+ const move=e=>{if(e.pointerId!==stick.id||ox===undefined)return;const x=(e.clientX-ox)/R,y=(e.clientY-oy)/R,l=Math.max(1,Math.hypot(x,y));stick.x=x/l;stick.y=y/l};
+ const down=e=>{if(stick.id!==null||S.mode==='menu')return;const v=$('view').getBoundingClientRect(),mouse=e.pointerType==='mouse',own=e.currentTarget===el;if(!mouse&&!own&&e.clientX-v.left>v.width*.5)return;
+  e.preventDefault();stick.id=e.pointerId;try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}
+  if(mouse&&!own){R=Math.min(W,H)*.26;ox=e.clientX;oy=e.clientY}
+  else{const p=el.parentElement.getBoundingClientRect(),d=el.offsetWidth,g=d*.2,cx=p.left+el.offsetLeft+d/2,cy=p.top+el.offsetTop+d/2;R=d*.42;ox=clamp(e.clientX,v.left+g,v.right-g);oy=clamp(e.clientY,v.top+g,v.bottom-g);put(ox-cx,oy-cy,true)}move(e)};
+ const end=e=>{if(e.pointerId===stick.id&&ox!==undefined){stick.id=null;stick.x=stick.y=0;ox=undefined;put(0,0,false)}};
+ for(const t of[el,hudE]){t.addEventListener('pointerdown',down);t.addEventListener('pointermove',move);for(const n of['pointerup','pointercancel','lostpointercapture'])t.addEventListener(n,end)}}
 addEventListener('pointerdown',()=>{if(S.phase==='slow'||S.phase==='replay'||S.phase==='lift')S.skip=true});
-bindStick($('stick'),()=>$('stick').clientWidth*.38,true);bindStick($('hud'),()=>Math.min(W,H)*.26,false);
 for(const k of['boost','brake']){const b=$(k),set=v=>()=>{press[k]=v};b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}press[k]=true});for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,set(false))}
 addEventListener('contextmenu',e=>e.preventDefault());
 /* Safari на iPhone ігнорує user-scalable=no і збільшує сторінку від подвійного тапу чи двох пальців. Гасимо обидва жести */
@@ -776,7 +788,15 @@ function shop(){$('cash').textContent=Math.floor(cash);$('shop-list').replaceChi
   const n=UP[k],free=n<OWN[k],cost=PRICE[n],pips=document.createElement('i');pips.setAttribute('aria-label',`Рівень ${n} з 3`);pips.setAttribute('role','img');for(let q=0;q<3;q++){const e=document.createElement('u');e.className=q<n?'on':q<OWN[k]?'own':'';pips.append(e)}
   st.append(btn('dn-'+k,'−',`${name}: зняти рівень`,n<1,()=>UP[k]--),pips,btn('up-'+k,n>2?'макс.':free?'+':String(cost),n>2?`${name}: найвищий рівень`:free?`${name}: поставити рівень`:`${name}: купити за ${cost}`,n>2||!free&&cash<cost,()=>{if(!free){cash-=cost;OWN[k]++}UP[k]++}));li.append(d,st);return li}));
  if(S.mode==='pause'&&S.phase==='clear'&&S.power<3){const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),p=document.createElement('span'),x=document.createElement('button');b.textContent='Ремонт району';p.textContent=`Світло є у ${S.power} з 3 районів`;d.append(b,p);li.className='step';li.append(d,x);x.id='fix';x.textContent=REPAIR;x.setAttribute('aria-label',`Відремонтувати район за ${REPAIR}`);x.disabled=cash<REPAIR;
-  x.onclick=()=>{cash-=REPAIR;store.set('parts',cash);S.power++;const q=districts.find(k=>k.userData.off);if(q)q.userData.off=false;shop();($('fix')||$('go')).focus({preventScroll:true})};$('shop-list').prepend(li)}}
+  x.onclick=()=>{cash-=REPAIR;store.set('parts',cash);S.power++;const q=districts.find(k=>k.userData.off);if(q)q.userData.off=false;shop();($('fix')||$('go')).focus({preventScroll:true})};$('shop-list').prepend(li)}hint()}
+/* Після першої хвилі: нагадати про прокачку і про цілі, які вона відкриває */
+function hint(){const H=$('hint'),show=S.mode==='pause'&&S.phase==='clear'&&S.wave===1;H.hidden=!show;if(!show)return;H.replaceChildren();
+ const el=(t,x,p=H)=>{const e=document.createElement(t);e.textContent=x;p.append(e);return e},have=Math.floor(cash),pl=n=>`${n} ${plural(n,'деталь','деталі','деталей')}`,next='З другої хвилі також підуть цілі, що пірнають, і ті, що летять низько над лісом.';
+ if(UP.motor){const can=Object.keys(SHOP).filter(k=>UP[k]<3&&(UP[k]<OWN[k]||have>=PRICE[UP[k]]));
+  el('h2',S.m0?'Не забудь про майстерню':'Мотори стоять, нові цілі відкрито');el('p',S.m0?(can.length?`У тебе ${pl(have)}, вистачає на прокачку: ${can.map(k=>SHOP[k][0].toLowerCase()).join(' або ')}.`:`У тебе ${pl(have)}. Збирай на наступний рівень моторів або батареї.`):'У наступній хвилі чекай реактивний шахід, а після неї прилетить Герань-5.');el('p',next);return}
+ const own=OWN.motor>0,ok=own||have>=PRICE[0];el('h2','Прокачай дрон і відкрий нові цілі');el('p','Перший рівень моторів додасть швидкості й відкриє:');const u=el('ul','');el('li',`Реактивний шахід, ${WORTH.jet}\u00a0очок`,u);el('li',`Герань-5 від 1500 м, ${WORTH.g5}\u00a0очок`,u);
+ el('p',own?'Мотори вже куплені, лишилося їх поставити.':ok?`У тебе ${pl(have)}, на мотори вистачає.`:`Мотори коштують ${pl(PRICE[0])}, у тебе ${have}. Збери ще ${PRICE[0]-have}.`);el('p',next);
+ if(ok){const x=el('button',own?'Поставити мотори':`Купити мотори за ${PRICE[0]}`);x.id='hint-up';x.onclick=()=>$('up-motor').click()}}
 function conf(n){return{count:size(n),v:42+1.7*Math.min(n,6),amp:pick([0,30,32,45,50,55],n,65),alt:pick([210,180,200,160,145,130],n,120),jink:n>=4?Math.min(1,.5+(n-4)*.1):0,pad:Math.max(.55,1.15-n*.1)}}
 const pool={std:[],jet:[],g5:[],gerb:[],lanc:[]},modelOf=k=>pool[k]?k:'std';
 function model(k){const g=pool[k].pop();if(g){scene.add(g);return g}return k==='g5'?makeHigh():k==='jet'?makeJet():k==='gerb'?makeGerb():k==='lanc'?makeLanc():makeTarget()}
@@ -988,7 +1008,7 @@ const FONT='Geologica,"Segoe UI",system-ui,sans-serif';
 /* Вільна зона між телеметрією, кнопками й маршрутом. Стрілки ходять її межею, підписи шукають вільне місце */
 const Z={l:0,r:0,t:0,b:0,n:0,used:[]};
 function zone(){const v=$('view').getBoundingClientRect(),q=i=>$(i).getBoundingClientRect(),L=document.querySelector('#left .osd').getBoundingClientRect(),R=document.querySelector('#right .osd').getBoundingClientRect(),m=q('o-mode'),tl=q('tools');
- if(cut){Z.l=14;Z.r=W-14;Z.t=Math.max(L.bottom,m.bottom,tl.bottom)-v.top+8}else{Z.l=L.right-v.left+16;Z.r=R.left-v.left-16;Z.t=Math.max(m.bottom,tl.bottom)-v.top+10}Z.b=H-(cut?cut+6:34+I.b)-(opt.names?28:0);if(!cut){Z.l=Math.max(Z.l,q('stick').right-v.left+10);Z.r=Math.min(Z.r,q('brake').left-v.left-10)}}
+ if(cut){Z.l=14;Z.r=W-14;Z.t=Math.max(L.bottom,m.bottom,tl.bottom)-v.top+8}else{Z.l=L.right-v.left+16;Z.r=R.left-v.left-16;Z.t=Math.max(m.bottom,tl.bottom)-v.top+10}Z.b=H-(cut?cut+6:34+I.b)-(opt.names?28:0);if(!cut){Z.l=Math.max(Z.l,$('left').offsetLeft+$('stick').offsetLeft+$('stick').offsetWidth+10);Z.r=Math.min(Z.r,q('brake').left-v.left-10)}}
 const hits=(p,q)=>p[0]<q[2]&&p[2]>q[0]&&p[1]<q[3]&&p[3]>q[1];
 function label(x,y,r,lines,must){const w=Math.max(...lines.map(t=>hx.measureText(t).width))+8,h=lines.length*18;
  for(const o of[0,20,44,72])for(const [cx,cy] of[[x,y+r+6+h/2+o],[x,y-r-6-h/2-o],[x+r+8+w/2+o,y],[x-r-8-w/2-o,y]]){const X=clamp(cx,Z.l+w/2,Z.r-w/2),b=[X-w/2,cy-h/2,X+w/2,cy+h/2];if(hits(b,[x-r,y-r,x+r,y+r])||b[1]<Z.t-4||b[3]>Z.b+4||Z.used.some(q=>hits(b,q)))continue;Z.used.push(b);lines.forEach((t,i)=>hx.fillText(t,X,cy-h/2+9+i*18));return true}
@@ -1037,7 +1057,7 @@ function sheet(title,text,btn,{stats,quit,how}={}){shop();$('s-title').textConte
 let onGo=newGame;
 function newGame(){clearTargets();Object.assign(S,{mode:'play',wave:0,score:0,kills:0,power:3,endless:false,streak:0});districts.forEach(d=>d.userData.off=false);begin();wave(1)}
 function begin(){document.body.className='';$('sheet').hidden=true;$('go').blur();S.mode='play';hero.visible=false;globalThis.fixZoom?.();resize()}
-function between(){S.mode='pause';snd.set(0,999,0,false);for(const k in keys)keys[k]=false;press.boost=press.brake=false;$('msg').className='';const n=S.wave+1,k=size(n),got=Math.floor((S.score-S.s0)/10);
+function between(){S.mode='pause';snd.set(0,999,0,false);for(const k in keys)keys[k]=false;press.boost=press.brake=false;$('msg').className='';S.m0=UP.motor;const n=S.wave+1,k=size(n),got=Math.floor((S.score-S.s0)/10);
  onGo=()=>{$('sheet').hidden=true;$('go').blur();S.mode='play';wave(n)};$('shop').open=true;sheet(`Хвилю ${S.wave} відбито`,n<=6?`Далі: ${WX[ORDER[n-1]].n}, ${k} ${plural(k,'ціль','цілі','цілей')}. Світло є у ${S.power} з 3 районів.`:'Далі: 10 цілей, погода випадкова.','Наступна хвиля',{quit:true,stats:[[S.score,plural(S.score,'очко','очки','очок')],[S.kills-S.k0,'збито за хвилю'],[`+${got}`,'деталей']]})}
 function pause(){if(S.mode!=='play')return;S.mode='pause';snd.set(0,999,0,false);for(const k in keys)keys[k]=false;press.boost=press.brake=false;
  onGo=()=>{$('sheet').hidden=true;$('go').blur();S.mode='play'};sheet('Пауза',`Хвиля ${S.wave}, рахунок ${S.score}`,'Продовжити',{quit:true,how:true})}
